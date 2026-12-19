@@ -1,5 +1,9 @@
 # 정효이 | Learning Portfolio
 
+## [홈페이지 바로가기 ↗](https://hyoee78.github.io/Mission-1---Web-portpolio/)
+
+[![정효이 라벤더 포트폴리오 첫 화면](home-preview.jpg)](https://hyoee78.github.io/Mission-1---Web-portpolio/)
+
 [포트폴리오 열기](https://hyoee78.github.io/Mission-1---Web-portpolio/) · [GitHub 프로필](https://github.com/hyoee78)
 
 ## 1. 프로젝트 소개
