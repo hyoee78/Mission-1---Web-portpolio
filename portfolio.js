@@ -12,7 +12,7 @@ const form = $('#contact-form');
 const fields = $$('#contact-form input, #contact-form textarea');
 const success = $('#form-success');
 
-// 1. 모바일 메뉴와 스크롤
+// 1. 반응형 메뉴와 스크롤
 const syncMenu = () => {
   const open = menu.classList.contains('active');
   menuButton.setAttribute('aria-expanded', String(open));
@@ -24,7 +24,10 @@ $$('#nav-links a').forEach((link) => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.classList.contains('active')) { closeMenu(); menuButton.focus(); }
 });
-window.matchMedia('(min-width: 768px)').addEventListener('change', closeMenu);
+const wideMenu = window.matchMedia('(min-width: 768px)');
+menu.classList.toggle('active', wideMenu.matches);
+syncMenu();
+wideMenu.addEventListener('change', closeMenu);
 const renderScroll = () => {
   $('#header').classList.toggle('scrolled', window.scrollY >= 60);
   $('#back-top').hidden = window.scrollY < 300;
