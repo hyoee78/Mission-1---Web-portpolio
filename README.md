@@ -22,7 +22,7 @@ HTML5, CSS, JavaScript와 브라우저 내장 기능을 사용했습니다. 외�
 
 | 선택 과제 | 시연 방법 | 확인 자료 |
 | --- | --- | --- |
-| 언어별 필터 | Projects에서 Python을 선택한 뒤 전체로 돌아갑니다. 선택에 따라 기존 배열을 필터링합니다. | [Python 프로젝트 2개](screenshots/python-result.jpg) |
+| 언어별 필터 | Projects에서 Python을 선택한 뒤 전체로 돌아갑니다. 선택에 따라 기존 배열을 필터링합니다. | [전체 6개](screenshots/live-projects.jpg) · [Python 프로젝트 2개](screenshots/live-python.jpg) |
 | 타이핑 효과 | 맨 위에서 새로고침하면 약 3.5초 동안 인사말이 나타납니다. 동작 줄이기 설정 시 즉시 표시합니다. | [입력 중](screenshots/typing-step.jpg) · [완성](screenshots/desktop-light.jpg) |
 | 실제 문의 전송 | 필수값과 이메일 형식을 검사한 뒤 Formspree에 전달합니다. 테스트 문의 접수와 수신함 도착을 확인했습니다. | [오류 안내](screenshots/field-errors.jpg) · [전송 성공](screenshots/contact-sent.jpg) · [테스트 접수 기록](screenshots/receipt-row.jpg) |
 | 시스템 테마 | 직접 고른 테마를 우선합니다. ‘시스템 테마로 돌아가기’를 누른 뒤 기기 설정을 바꾸면 화면도 바뀝니다. | [라이트](screenshots/desktop-light.jpg) · [다크 및 자동 설정 복귀 버튼](screenshots/desktop-dark.jpg) |
@@ -121,7 +121,7 @@ HTML5, CSS, JavaScript와 브라우저 내장 기능을 사용했습니다. 외�
 
 - Chrome의 데스크톱 화면에서 가로 메뉴, 테마 전환과 새로고침 후 유지, 자동 설정 복귀, 섹션 이동, 맨 위로 이동, 폼 오류 메시지를 확인했습니다.
 - 모바일 미리보기에서 메뉴 열기, Escape로 닫기, 링크를 선택한 뒤 닫기를 확인했습니다.
-- 최종 화면을 캡처할 때 GitHub API 요청 제한이 발생했습니다. 저장된 목록에서 전체 6개와 Python 2개를 확인했습니다. API 로딩, 성공, 빈 배열, 요청 제한, 재시도와 제외 규칙은 모의 응답으로도 점검했습니다.
+- GitHub API의 실시간 응답에서 프로젝트 6개의 설명이 저장소와 일치하는지 확인했습니다. Python을 선택하면 Mission-2와 Mission-3이 표시됩니다. 요청 제한이 발생했을 때도 [저장된 목록으로 필터를 사용할 수 있었습니다](screenshots/python-result.jpg). API 로딩, 성공, 빈 배열, 요청 제한, 재시도와 제외 규칙은 모의 응답으로도 점검했습니다.
 - 인사말은 `setInterval()`로 글자를 차례대로 표시하고 마지막 글자에서 `clearInterval()`로 종료합니다. 글자 자리를 미리 확보해 아래 버튼이 밀리지 않습니다.
 
 ## 12. 구현하며 배운 점
