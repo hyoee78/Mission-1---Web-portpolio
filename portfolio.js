@@ -25,8 +25,6 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.classList.contains('active')) { closeMenu(); menuButton.focus(); }
 });
 const wideMenu = window.matchMedia('(min-width: 768px)');
-menu.classList.toggle('active', wideMenu.matches);
-syncMenu();
 wideMenu.addEventListener('change', closeMenu);
 const renderScroll = () => {
   $('#header').classList.toggle('scrolled', window.scrollY >= 60);
