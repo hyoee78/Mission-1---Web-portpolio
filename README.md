@@ -1,35 +1,25 @@
-# hyoee78 | Learning Portfolio
+# 정효이 | Learning Portfolio
 
-코디세이 미션 1-1 「나를 소개하는 웹페이지 처음부터 만들기」를 위해 HTML, CSS, JavaScript로 제작한 반응형 포트폴리오입니다.
-
-[배포 사이트](https://hyoee78.github.io/Mission-1---Web-portpolio/) · [GitHub 저장소](https://github.com/hyoee78/Mission-1---Web-portpolio) · [프로필](https://github.com/hyoee78)
+[포트폴리오 열기](https://hyoee78.github.io/Mission-1---Web-portpolio/) · [GitHub 프로필](https://github.com/hyoee78)
 
 ## 1. 프로젝트 소개
 
-학습 과정과 사용 기술을 소개하고 GitHub 공개 저장소를 실시간으로 불러옵니다. 코드 작성과 테스트, 배포에 AI의 도움을 받았습니다.
+코디세이 미션 1-1에서 만든 반응형 웹페이지입니다. 라벤더 테마에 자기소개, AI 분야에서 일하고 싶은 꿈, 취미와 가치관을 담았습니다. 코드 작성과 일러스트 제작에 AI를 활용했습니다.
 
-## 2. 화면 스크린샷
+## 2. 화면 기록
 
-### 데스크톱
-![배포 사이트 첫 화면](screenshots/desktop.jpg)
-
-### 다크 모드
-![배포 사이트 다크 모드](screenshots/dark.jpg)
-
-### 모바일
-390px 너비로 오프라인에서 렌더링한 화면입니다. 프로젝트 영역은 API 연결 실패 시의 재시도 화면을 보여 줍니다.
-
-<img src="screenshots/mobile.png" width="390" alt="모바일 전체 화면">
+[이전 버전의 데스크톱](screenshots/desktop.jpg) · [모바일](screenshots/mobile.png) · [다크 모드](screenshots/dark.jpg)
 
 ## 3. 개발 환경과 파일 구조
 
-외부 프레임워크 없이 HTML5, CSS3, ES6+ JavaScript와 브라우저 Web API를 사용합니다. 로컬에서 실행하려면 저장소 루트에서 python3 -m http.server 8000 명령을 실행한 후 http://localhost:8000/ 을 엽니다.
+저장소 최상위 폴더에서 `python3 -m http.server 8000`을 실행하고 http://localhost:8000 에 접속합니다.
 
-- index.html — 페이지 구조
-- css/style.css — 화면 크기별 스타일과 테마
-- js/script.js — 이벤트, 상태 관리, 데이터 조회
-- images/profile.svg — 프로필 이미지
-- screenshots/ — 화면 예시
+- `index.html` — 페이지 구조
+- `lavender.css` — 라벤더 테마와 반응형 레이아웃
+- `portfolio.js` — 메뉴, 테마 전환, 프로젝트 조회, 폼 검증
+- `hyoi.webp` — 프로필 일러스트
+
+이전 버전의 css, js, images 폴더는 보존했습니다.
 
 ## 4. 주요 섹션과 HTML 구조
 
@@ -37,16 +27,17 @@
 | --- | --- |
 | Header / Nav | 로고, 앵커 링크, 테마 전환, 모바일 메뉴 |
 | Hero | 인사말, 프로젝트와 문의 CTA |
-| About | GitHub 사용자명을 이용한 소개, 직접 만든 모노그램 SVG |
+| About | 자기소개, 프로필 일러스트, My Life와 가치관 |
 | Skills | 이번 과제의 학습 기술과 범위 |
 | Projects | GitHub API로 조회된 공개 저장소를 동적 카드로 표시 |
 | Contact | 이름, 이메일, 메시지의 입력 검증 |
 | Footer | 저작권, GitHub 소셜 링크 |
 
-`header`, `nav`, `main`, `section`, `article`, `footer`로 구조적 의미를 전달합니다. 저장소 카드는 각각 독립 콘텐츠이므로 `article`로 생성합니다. `alt`, `label for`와 `id`, `aria-expanded`, `aria-pressed`, `aria-live`, 키보드 포커스 스타일, 본문 바로가기 링크를 적용했습니다. 공개 프로필에는 GitHub 아이디와 모노그램을 사용했습니다.
+`header`, `nav`, `main`, `section`, `article`, `footer`로 구조적 의미를 전달합니다. 저장소 카드는 각각 독립 콘텐츠이므로 `article`로 생성합니다. `alt`, `label for`와 `id`, `aria-expanded`, `aria-pressed`, `aria-live`, 키보드 포커스 스타일, 본문 바로가기 링크를 적용했습니다. 프로필에는 정효이 이름과 일러스트를 사용합니다. GitHub 계정명은 API와 실제 링크를 위해 유지합니다.
 
 ## 5. CSS 설계 및 반응형
 
+- 디자인: 연보라 배경과 진보라 강조 요소, 다크 모드는 짙은 보라 계열로 구성.
 - `:root`: 색상, 글꼴, 간격, 모서리, 그림자 등 변수 정의
 - `[data-theme="dark"]`: 다크 모드 전용 변수 재정의
 - Flexbox: 한 방향으로 로고와 네비게이션, 버튼 및 링크 정렬
@@ -105,10 +96,6 @@ API의 설명이 없을 때는 설명 미등록이라고 표시합니다. 사용
 | 폼 입력 / 제출 | `state.errors[field.id]` 변경 | `renderField()` → 오류 문구 및 `aria-invalid` 변경 |
 | 메뉴 클릭 | `active` 클래스 토글 | 메뉴 보임/숨김 + ARIA 상태 동기화 |
 
-## 11. 검증 결과
+## 14. 학습 정리
 
-- 배포 사이트에서 GitHub API가 공개 저장소 7개를 반환했습니다. 저장소 수는 계정 상태에 따라 달라집니다.
-- 다크 모드 전환 후 새로고침해도 설정이 유지되고 라이트 모드로 복귀합니다.
-- 빈 입력과 잘못된 이메일은 오류가 표시됩니다. 유효한 값을 입력하면 폼이 초기화되고 성공 문구가 나타납니다.
-- 맨 위로 이동 버튼으로 스크롤 위치가 0으로 돌아옵니다.
-- 모바일 레이아웃과 API 오류 처리는 기존 오프라인 테스트 기준입니다.
+이 프로젝트는 시맨틱 마크업, 반응형 레이아웃, DOM 이벤트 처리, 비동기 상태 및 렌더링 패턴을 연결하는 예시입니다. 실제 동료평가에서는 코드를 읽고 각 흐름과 선택 이유를 자신의 말로 설명할 수 있도록 학습해야 합니다. 선택 과제는 기본 과제의 실제 배포와 확인 이후 학습자 의사에 따라 진행합니다.
