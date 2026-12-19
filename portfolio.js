@@ -25,7 +25,12 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.classList.contains('active')) { closeMenu(); menuButton.focus(); }
 });
 const wideMenu = window.matchMedia('(min-width: 768px)');
-wideMenu.addEventListener('change', closeMenu);
+const adjustMenu = () => {
+  menuButton.hidden = wideMenu.matches;
+  closeMenu();
+};
+adjustMenu();
+wideMenu.addEventListener('change', adjustMenu);
 const renderScroll = () => {
   $('#header').classList.toggle('scrolled', window.scrollY >= 60);
   $('#back-top').hidden = window.scrollY < 300;
@@ -42,13 +47,43 @@ const renderTheme = () => {
   themeButton.setAttribute('aria-label', dark ? '라이트 모드 전환' : '다크 모드 전환');
   $('#theme-icon').textContent = dark ? '☀' : '☾';
 };
-try { if (localStorage.getItem('portfolio-theme') === 'dark') state.theme = 'dark'; } catch { /* 저장소 제한 환경 */ }
-renderTheme();
-themeButton.addEventListener('click', () => {
-  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let chosen = null;
+try { chosen = localStorage.getItem('portfolio-theme'); } catch {}
+const applyTheme = () => {
+  const manual = chosen === 'dark' || chosen === 'light';
+  state.theme = manual ? chosen : (systemTheme.matches ? 'dark' : 'light');
+  $('#auto-theme').hidden = !manual;
   renderTheme();
-  try { localStorage.setItem('portfolio-theme', state.theme); } catch { /* 현재 화면 전환은 유지 */ }
+};
+systemTheme.addEventListener('change', applyTheme);
+themeButton.addEventListener('click', () => {
+  chosen = state.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('portfolio-theme', chosen); } catch {}
+  applyTheme();
 });
+$('#auto-theme').addEventListener('click', () => {
+  chosen = null;
+  try { localStorage.removeItem('portfolio-theme'); } catch {}
+  applyTheme();
+  themeButton.focus();
+});
+applyTheme();
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const typed = $('#typed');
+  const name = typed.textContent;
+  typed.textContent = '';
+  typed.classList.add('typing');
+  let i = 0;
+  const timer = setInterval(() => {
+    typed.textContent = name.slice(0, ++i);
+    if (i === name.length) {
+      clearInterval(timer);
+      typed.classList.remove('typing');
+    }
+  }, 280);
+}
 
 // 3. 화면 진입 애니메이션
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -66,16 +101,35 @@ const card = ({ name, description, language, stargazers_count }) => {
   const url = `https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}`;
   return `<article class="project-card"><span class="repo-label">PUBLIC REPOSITORY</span><h3>${escapeHTML(name)}</h3><p>${escapeHTML(description || '저장소 설명이 등록되지 않았습니다.')}</p><div class="project-meta"><span class="tag">${escapeHTML(language || '언어 미지정')}</span><span>★ ${escapeHTML(stargazers_count ?? 0)}</span></div><a class="text-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">저장소 보기 ↗</a></article>`;
 };
+const filters = $('#filters');
+const languageOf = repo => repo.language || '언어 미지정';
+const showLanguage = (language) => {
+  state.language = language;
+  const items = state.projects.items;
+  const visible = language ? items.filter(repo => languageOf(repo) === language) : items;
+  $$('#filters button').forEach(button => button.setAttribute('aria-pressed', String(button.value === state.language)));
+  projectStatus.textContent = (language || '전체') + ' · 공개 저장소 ' + visible.length + '개';
+  projectGrid.innerHTML = visible.map(card).join('');
+};
 const renderProjects = () => {
   const { status, items, message } = state.projects;
+  filters.hidden = true; filters.replaceChildren();
   projectGrid.innerHTML = '';
   projectStatus.textContent = '';
   projectGrid.setAttribute('aria-busy', String(status === 'loading'));
   if (status === 'loading') {
     projectStatus.innerHTML = '<span class="spinner" aria-hidden="true"></span>프로젝트를 불러오는 중입니다.';
   } else if (status === 'success') {
-    projectStatus.textContent = `공개 저장소 ${items.length}개`;
-    projectGrid.innerHTML = items.map(card).join('');
+    filters.hidden = false;
+    ['', ...new Set(items.map(languageOf))].forEach(language => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = language;
+      button.textContent = language || '전체';
+      button.addEventListener('click', () => showLanguage(language));
+      filters.append(button);
+    });
+    showLanguage('');
   } else if (status === 'empty') {
     projectStatus.textContent = '표시할 프로젝트가 없습니다.';
   } else {
@@ -123,12 +177,35 @@ fields.forEach((field) => field.addEventListener('input', () => {
   success.hidden = true;
   state.errors[field.id] = validate(field); renderField(field);
 }));
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault(); success.hidden = true;
   fields.forEach((field) => { state.errors[field.id] = validate(field); renderField(field); });
   const firstInvalid = fields.find((field) => state.errors[field.id]);
   if (firstInvalid) { firstInvalid.focus(); return; }
-  form.reset(); state.errors = {}; fields.forEach(renderField);
-  success.textContent = '입력 검증에 성공했습니다. 실제 메시지는 전송되지 않았습니다.';
+  const send = form.querySelector('button[type=submit]');
+  if (send.disabled) return;
   success.hidden = false;
+  success.classList.remove('failed');
+  const endpoint = form.getAttribute('action');
+  if (!endpoint) {
+    success.textContent = '입력값이 올바릅니다. 수신처 연결 전이라 전송되지 않았습니다.';
+    return;
+  }
+  const body = new FormData(form);
+  send.disabled = true;
+  fields.forEach(field => field.readOnly = true);
+  success.textContent = '보내는 중입니다…';
+  try {
+    const response = await fetch(endpoint, {method:'POST',body,headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+    if (!response.ok || (await response.json()).ok === false) throw new Error('Submission not confirmed');
+    form.reset();
+    state.errors = {};
+    success.textContent = '문의가 접수되었습니다. 감사합니다.';
+  } catch {
+    success.classList.add('failed');
+    success.textContent = '접수를 확인하지 못했습니다. 입력 내용은 유지했습니다. 잠시 후 다시 시도해 주세요.';
+  } finally {
+    send.disabled = false;
+    fields.forEach(field => field.readOnly = false);
+  }
 });

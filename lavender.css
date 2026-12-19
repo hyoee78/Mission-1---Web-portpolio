@@ -81,3 +81,12 @@ input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 9px
 blockquote{margin:2rem 0 0;padding:2rem 1rem;text-align:center;background:linear-gradient(115deg,var(--band),var(--surface),var(--band));border-radius:var(--radius);word-break:keep-all}
 blockquote strong{display:block;font:italic bold clamp(1.4rem,3vw,2rem) Georgia,serif;margin-bottom:1rem}
 .hero-copy,.about-grid{word-break:keep-all}
+
+#filters:not([hidden]){display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+#filters button,#auto-theme{border-radius:2rem;border:1px solid var(--line);padding:.55rem 1rem;background:var(--surface);color:var(--ink);font-weight:600}
+#filters [aria-pressed=true]{color:var(--accent-ink);background:var(--accent)}
+#auto-theme{font-size:.85rem;margin-bottom:1rem}
+#typed{display:inline-block;min-width:3em;text-align:left}
+#typed.typing::after{content:"";border-right:2px solid currentColor}
+#form-success.failed{color:var(--danger)}
+@media(min-width:768px){#menu-toggle{display:none!important}}
