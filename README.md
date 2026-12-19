@@ -1,36 +1,46 @@
-# 정효이 | Learning Portfolio
+# 정효이의 웹 포트폴리오
 
-## [홈페이지 바로가기 ↗](https://hyoee78.github.io/Mission-1---Web-portpolio/)
+**[홈페이지 바로가기](https://hyoee78.github.io/Mission-1---Web-portpolio/)** · [모바일 화면 시연](https://hyoee78.github.io/Mission-1---Web-portpolio/mobile-preview.html) · [GitHub 저장소](https://github.com/hyoee78/Mission-1---Web-portpolio)
 
-[![정효이 라벤더 포트폴리오 첫 화면](home-preview.jpg)](https://hyoee78.github.io/Mission-1---Web-portpolio/)
-
-[포트폴리오 열기](https://hyoee78.github.io/Mission-1---Web-portpolio/) · [GitHub 프로필](https://github.com/hyoee78)
-
-## 보너스 기능 시연
-
-- Projects에서 언어를 클릭하면 GitHub 응답을 다시 요청하지 않고 `filter()`로 해당 언어만 골라 카드와 개수를 갱신합니다. ‘전체’로 복귀할 수 있습니다.
-- 첫 화면 인사말 전체가 3.5초 동안 약 0.27초마다 한 글자씩 나타납니다. 마지막 글자에서 `clearInterval()`로 멈춥니다. 동작 줄이기 설정 시 즉시 표시합니다.
-- 직접 고른 테마가 없으면 `prefers-color-scheme`을 따라 시스템 변경을 반영합니다. 수동 선택은 저장되며 ‘시스템 테마로 돌아가기’로 자동 감지를 복원합니다.
-- 문의 폼 동작은 9절에서 확인할 수 있습니다.
+[![정효이의 포트폴리오 데스크톱 첫 화면](screenshots/desktop-light.jpg)](https://hyoee78.github.io/Mission-1---Web-portpolio/)
 
 ## 1. 프로젝트 소개
 
-코디세이 미션 1-1에서 만든 반응형 웹페이지입니다. 라벤더 테마에 자기소개, AI 분야에서 일하고 싶은 꿈, 취미와 가치관을 담았습니다. 코드 작성과 일러스트 제작에 AI를 활용했습니다.
+코디세이 미션 1-1 「나를 소개하는 웹페이지 처음부터 만들기」를 위해 만든 반응형 포트폴리오입니다. 첫 화면에서 이름과 관심사를 소개하고, Projects에서 GitHub 학습 기록을 언어별로 살펴볼 수 있습니다. Contact에서 보내는 문의는 Formspree를 통해 이메일로 전달됩니다.
 
-## 2. 화면 기록
+HTML5, CSS, JavaScript와 브라우저 내장 기능을 사용했습니다. 외부 UI 프레임워크는 사용하지 않았습니다. 코드 작성, 테스트, 일러스트 제작과 배포에 AI의 도움을 받았습니다.
 
-[이전 버전의 데스크톱](screenshots/desktop.jpg) · [모바일](screenshots/mobile.png) · [다크 모드](screenshots/dark.jpg)
+## 2. 화면과 보너스 과제 증빙
 
-## 3. 개발 환경과 파일 구조
+위 이미지는 데스크톱 라이트 모드입니다. 아래 모바일 화면은 Chrome에서 실제 홈페이지를 390 × 844px 크기의 프레임으로 열어 캡처했습니다.
 
-저장소 최상위 폴더에서 `python3 -m http.server 8000`을 실행하고 http://localhost:8000 에 접속합니다.
+| 모바일 첫 화면 | 메뉴를 펼친 모습 |
+| --- | --- |
+| ![모바일 첫 화면](screenshots/mobile-view.jpg) | ![모바일 메뉴](screenshots/mobile-menu.jpg) |
 
-- `index.html` — 페이지 구조
-- `lavender.css` — 라벤더 테마와 반응형 레이아웃
-- `portfolio.js` — 메뉴, 테마 전환, 프로젝트 조회, 폼 검증
-- `hyoi.webp` — 프로필 일러스트
+![다크 모드로 전환한 데스크톱 화면](screenshots/desktop-dark.jpg)
 
-이전 버전의 css, js, images 폴더는 보존했습니다.
+| 선택 과제 | 시연 방법 | 확인 자료 |
+| --- | --- | --- |
+| 언어별 필터 | Projects에서 Python을 선택한 뒤 전체로 돌아갑니다. 선택에 따라 기존 배열을 필터링합니다. | [Python 프로젝트 2개](screenshots/python-result.jpg) |
+| 타이핑 효과 | 맨 위에서 새로고침하면 약 3.5초 동안 인사말이 나타납니다. 동작 줄이기 설정 시 즉시 표시합니다. | [입력 중](screenshots/typing-step.jpg) · [완성](screenshots/desktop-light.jpg) |
+| 실제 문의 전송 | 필수값과 이메일 형식을 검사한 뒤 Formspree에 전달합니다. 테스트 문의 접수와 수신함 도착을 확인했습니다. | [오류 안내](screenshots/field-errors.jpg) · [전송 성공](screenshots/contact-sent.jpg) · [테스트 접수 기록](screenshots/receipt-row.jpg) |
+| 시스템 테마 | 직접 고른 테마를 우선합니다. ‘시스템 테마로 돌아가기’를 누른 뒤 기기 설정을 바꾸면 화면도 바뀝니다. | [라이트](screenshots/desktop-light.jpg) · [다크 및 자동 설정 복귀 버튼](screenshots/desktop-dark.jpg) |
+
+## 3. 실행 방법과 파일 구조
+
+저장소 폴더를 VS Code에서 열고 Live Server로 `index.html`을 실행합니다. Python이 설치된 환경에서는 저장소 최상위 폴더에서 `python3 -m http.server 8000`을 실행한 뒤 http://localhost:8000 에 접속해도 됩니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| [index.html](index.html) | 페이지 구조, 앵커, 문의 양식 |
+| [css/style.css](css/style.css) | 색상 변수, 레이아웃, 반응형 메뉴 |
+| [js/script.js](js/script.js) | 이벤트, API 조회, 필터, 테마, 문의 전송 |
+| [images/hyoi.webp](images/hyoi.webp) | 프로필 일러스트 |
+| [mobile-preview.html](mobile-preview.html) | 같은 페이지를 모바일 너비로 시연 |
+| [screenshots](screenshots/) | 제출 화면과 동작 증빙 |
+
+루트에 남아 있는 이전 버전의 스타일과 스크립트는 현재 홈페이지에서 불러오지 않습니다.
 
 ## 4. 주요 섹션과 HTML 구조
 
@@ -90,9 +100,9 @@
 | Loading | 스피너, 로딩 안내, `aria-busy` |
 | Success | 이름, 실제 설명, 언어, 별 수, 저장소 링크를 담은 카드 |
 | Empty | 표시할 프로젝트가 없습니다. |
-| Error | 프로젝트를 불러올 수 없습니다. + 오류 안내 + 다시 시도 |
+| Error | 프로젝트를 불러올 수 없습니다. + 오류 안내 + 다시 시도 + 저장된 목록 |
 
-API의 설명이 없을 때는 설명 미등록이라고 표시합니다. 사용자 입력 및 외부 데이터에서 HTML 삽입이 생기지 않도록 외부 문자열을 이스케이프하고, 저장소 링크는 GitHub 고정 도메인과 인코딩한 저장소 이름으로 생성합니다. 실제 공개 저장소를 조회하는 기능은 인터넷 연결과 계정 공개 상태에 의존합니다.
+개인 공부용 빈 저장소는 카드와 필터 집계에서 제외합니다. 설명이 비어 있으면 미리 작성한 설명을 사용합니다. API 오류 시 안내와 재시도 버튼을 유지한 채 저장된 6개 프로젝트를 표시합니다. 이 목록에는 변동되는 별 수를 표시하지 않습니다. 사용자 입력 및 외부 데이터에서 HTML 삽입이 생기지 않도록 외부 문자열을 이스케이프하고, 저장소 링크는 GitHub 고정 도메인과 인코딩한 저장소 이름으로 생성합니다. 실제 공개 저장소를 조회하는 기능은 인터넷 연결과 계정 공개 상태에 의존합니다.
 
 ## 9. Contact 폼 UX
 
@@ -107,6 +117,13 @@ API의 설명이 없을 때는 설명 미등록이라고 표시합니다. 사용
 | 폼 입력 / 제출 | `state.errors[field.id]` 변경 | `renderField()` → 오류 문구 및 `aria-invalid` 변경 |
 | 메뉴 클릭 | `active` 클래스 토글 | 메뉴 보임/숨김 + ARIA 상태 동기화 |
 
-## 14. 학습 정리
+## 11. 제출 전 확인 기록
 
-이 프로젝트는 시맨틱 마크업, 반응형 레이아웃, DOM 이벤트 처리, 비동기 상태 및 렌더링 패턴을 연결하는 예시입니다. 실제 동료평가에서는 코드를 읽고 각 흐름과 선택 이유를 자신의 말로 설명할 수 있도록 학습해야 합니다. 선택 과제는 기본 과제의 실제 배포와 확인 이후 학습자 의사에 따라 진행합니다.
+- Chrome의 데스크톱 화면에서 가로 메뉴, 테마 전환과 새로고침 후 유지, 자동 설정 복귀, 섹션 이동, 맨 위로 이동, 폼 오류 메시지를 확인했습니다.
+- 모바일 미리보기에서 메뉴 열기, Escape로 닫기, 링크를 선택한 뒤 닫기를 확인했습니다.
+- 최종 화면을 캡처할 때 GitHub API 요청 제한이 발생했습니다. 저장된 목록에서 전체 6개와 Python 2개를 확인했습니다. API 로딩, 성공, 빈 배열, 요청 제한, 재시도와 제외 규칙은 모의 응답으로도 점검했습니다.
+- 인사말은 `setInterval()`로 글자를 차례대로 표시하고 마지막 글자에서 `clearInterval()`로 종료합니다. 글자 자리를 미리 확보해 아래 버튼이 밀리지 않습니다.
+
+## 12. 구현하며 배운 점
+
+메뉴의 표시 조건은 CSS에서 정하고, JavaScript에서는 사용자가 열고 닫은 상태를 관리했습니다. 화면 너비가 768px 경계를 넘을 때 메뉴를 닫아 모바일로 돌아왔을 때 이전 상태가 남는 문제를 막았습니다. 프로젝트 목록은 API 요청과 카드 표시를 분리해 필터를 바꿀 때 네트워크 요청을 반복하지 않습니다.
