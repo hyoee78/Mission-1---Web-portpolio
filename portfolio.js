@@ -71,18 +71,24 @@ $('#auto-theme').addEventListener('click', () => {
 applyTheme();
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const typed = $('#typed');
-  const name = typed.textContent;
-  typed.textContent = '';
-  typed.classList.add('typing');
+  const walker = document.createTreeWalker($('#hero-title'), NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const letters = nodes.flatMap(node => {
+    const parts = Array.from(node.data, char => {
+      const part = document.createElement('bdi');
+      part.textContent = char;
+      part.className = 'waiting-letter';
+      return part;
+    });
+    node.replaceWith(...parts);
+    return parts;
+  });
   let i = 0;
   const timer = setInterval(() => {
-    typed.textContent = name.slice(0, ++i);
-    if (i === name.length) {
-      clearInterval(timer);
-      typed.classList.remove('typing');
-    }
-  }, 280);
+    letters[i++].classList.remove('waiting-letter');
+    if (i === letters.length) clearInterval(timer);
+  }, 3500 / letters.length);
 }
 
 // 3. 화면 진입 애니메이션
