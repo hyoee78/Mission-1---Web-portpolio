@@ -49,6 +49,14 @@ HTML5, CSS, JavaScript와 브라우저 내장 기능을 사용했습니다. 외�
 3. 확장 프로그램에서 Ritwick Dey의 **Live Server**를 설치합니다.
 4. index.html을 우클릭해 **Open with Live Server**를 선택합니다. 제목을 잠시 바꿔 저장하고 브라우저에 자동 반영되는지 확인한 뒤 원래대로 되돌려 저장합니다.
 
+### Live Server 실행 화면과 실시간 수정 실습
+
+2026년 12월 23일, Mac에서 VS Code로 프로젝트 폴더를 열고 **Go Live**를 눌러 포트폴리오를 실행했습니다. 아래는 Firefox에서 로컬 주소 `http://127.0.0.1:5500`으로 접속한 첫 화면입니다.
+
+![Firefox 주소창에 127.0.0.1:5500이 표시된 정효이 포트폴리오의 다크 모드 첫 화면](screenshots/live-server-local.webp)
+
+**실습 결과** · `index.html`의 소개 문구를 수정하고 ⌘S로 저장하자 브라우저가 자동으로 새로고침되어 바뀐 문구가 나타났습니다.
+
 ## 4. 주요 섹션과 HTML 구조
 
 | 영역 | 구성 |
