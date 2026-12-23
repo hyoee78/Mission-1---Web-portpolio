@@ -127,6 +127,11 @@ const showLanguage = (language) => {
   projectStatus.textContent = (language || '전체') + ' · 공개 저장소 ' + visible.length + '개';
   projectGrid.innerHTML = visible.map(card).join('');
 };
+// 필터 버튼을 다시 만들어도 부모의 클릭 리스너는 유지됩니다.
+filters.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button && filters.contains(button)) showLanguage(button.value);
+});
 const renderProjects = () => {
   const { status, items, message } = state.projects;
   apiNote.replaceChildren();
@@ -150,7 +155,6 @@ const renderProjects = () => {
       button.type = 'button';
       button.value = language;
       button.textContent = language || '전체';
-      button.addEventListener('click', () => showLanguage(language));
       filters.append(button);
     });
     showLanguage('');
